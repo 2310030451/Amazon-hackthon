@@ -1,0 +1,7 @@
+Œ# Minimal dependencies for mock version
+fastapi==0.104.1
+uvicorn[standard]==0.24.0
+httpx==0.25.1
+python-dotenv==1.0.0
+pydantic==2.5.0
+Œ*cascade0823file:///d:/project/crypto-bot/requirements-mock.txt

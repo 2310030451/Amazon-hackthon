@@ -1,0 +1,5 @@
+{
+  "artifactType": "ARTIFACT_TYPE_OTHER",
+  "summary": "Final summary of the crypto trading bot setup with current status and all available options. Documents that Docker Desktop has WSL/500 errors, Python is not installed locally. Provides three paths forward: wait for Docker to stabilize, install Python to run locally, or restart computer and try Docker again.",
+  "updatedAt": "2026-02-12T06:23:21.430406100Z"
+}

@@ -1,0 +1,141 @@
+Öservices:
+  # News Sentiment Agent
+  news-agent:
+    build: .
+    container_name: news-agent
+    ports:
+      - "8001:8001"
+    volumes:
+      - ./agents/news_agent:/app/agents/news_agent
+      - ./memory:/app/memory
+      - ./utils.py:/app/utils.py
+      - shared-memory:/shared-memory
+    environment:
+      - LLM_MODEL=${LLM_MODEL:-meta-llama/Meta-Llama-3-8B-Instruct}
+    command: uvicorn agents.news_agent.main:app --host 0.0.0.0 --port 8001
+    networks:
+      - crypto-net
+
+  # Order Book Agent
+  orderbook-agent:
+    build: .
+    container_name: orderbook-agent
+    ports:
+      - "8002:8002"
+    volumes:
+      - ./agents/orderbook_agent:/app/agents/orderbook_agent
+      - ./memory:/app/memory
+      - ./utils.py:/app/utils.py
+      - shared-memory:/shared-memory
+    environment:
+      - LLM_MODEL=${LLM_MODEL:-meta-llama/Meta-Llama-3-8B-Instruct}
+    command: uvicorn agents.orderbook_agent.main:app --host 0.0.0.0 --port 8002
+    networks:
+      - crypto-net
+
+  # On-Chain Agent (placeholder)
+  onchain-agent:
+    build: .
+    container_name: onchain-agent
+    ports:
+      - "8003:8003"
+    volumes:
+      - ./agents/onchain_agent:/app/agents/onchain_agent
+      - ./memory:/app/memory
+      - ./utils.py:/app/utils.py
+      - shared-memory:/shared-memory
+    command: uvicorn agents.onchain_agent.main:app --host 0.0.0.0 --port 8003
+    networks:
+      - crypto-net
+
+  # Risk & Sizing Agent
+  risk-agent:
+    build: .
+    container_name: risk-agent
+    ports:
+      - "8004:8004"
+    volumes:
+      - ./agents/risk_agent:/app/agents/risk_agent
+      - ./memory:/app/memory
+      - ./utils.py:/app/utils.py
+      - shared-memory:/shared-memory
+    environment:
+      - LLM_MODEL=${LLM_MODEL:-meta-llama/Meta-Llama-3-8B-Instruct}
+      - ACCOUNT_BALANCE=${ACCOUNT_BALANCE:-10000}
+      - MAX_RISK_PCT=${MAX_RISK_PCT:-2.0}
+      - MAX_LEVERAGE=${MAX_LEVERAGE:-5}
+    command: uvicorn agents.risk_agent.main:app --host 0.0.0.0 --port 8004
+    networks:
+      - crypto-net
+
+  # Paper Execution Service
+  execution:
+    build: .
+    container_name: execution
+    ports:
+      - "8010:8010"
+    volumes:
+      - ./execution:/app/execution
+      - ./memory:/app/memory
+      - ./utils.py:/app/utils.py
+      - shared-memory:/shared-memory
+    command: uvicorn execution.main:app --host 0.0.0.0 --port 8010
+    networks:
+      - crypto-net
+
+  # Failure Analysis Service
+  failure-analysis:
+    build: .
+    container_name: failure-analysis
+    ports:
+      - "8012:8012"
+    volumes:
+      - ./failure_analysis:/app/failure_analysis
+      - ./memory:/app/memory
+      - ./utils.py:/app/utils.py
+      - shared-memory:/shared-memory
+    environment:
+      - LLM_MODEL=${LLM_MODEL:-meta-llama/Meta-Llama-3-8B-Instruct}
+    command: uvicorn failure_analysis.main:app --host 0.0.0.0 --port 8012
+    networks:
+      - crypto-net
+
+  # Orchestrator (main coordinator + UI)
+  orchestrator:
+    build: .
+    container_name: orchestrator
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./orchestrator:/app/orchestrator
+      - ./ui:/app/ui
+      - ./memory:/app/memory
+      - ./utils.py:/app/utils.py
+      - shared-memory:/shared-memory
+    command: uvicorn orchestrator.main:app --host 0.0.0.0 --port 8000
+    depends_on:
+      - news-agent
+      - orderbook-agent
+      - onchain-agent
+      - risk-agent
+      - execution
+      - failure-analysis
+    networks:
+      - crypto-net
+
+networks:
+  crypto-net:
+    driver: bridge
+
+volumes:
+  shared-memory:
+
+ú *cascade08úû*cascade08ûü *cascade08ü£*cascade08£œ *cascade08œ‹*cascade08‹ˇ *cascade08ˇÄ*cascade08Äî *cascade08îñ*cascade08ñó *cascade08óõ*cascade08õ« *cascade08«‘*cascade08‘˜ *cascade08˜¯*cascade08¯ï
+ *cascade08ï
+ó
+*cascade08ó
+ò
+ *cascade08ò
+ú
+*cascade08ú
+® *cascade08®™*cascade08™´ *cascade08´Ø*cascade08Ø€ *cascade08€Ë*cascade08Ëã *cascade08ãå*cascade08å¶ *cascade08¶π*cascade08πæ *cascade08æø*cascade08ø÷ *cascade08÷Ê*cascade08ÊÈ *cascade08ÈÍ*cascade08ÍÅ *cascade08Åë*cascade08ëí *cascade08íì*cascade08ìà *cascade08àä*cascade08äã *cascade08ãè*cascade08èü *cascade08ü°*cascade08°¢ *cascade08¢¶*cascade08¶“ *cascade08“ﬂ*cascade08ﬂÇ *cascade08ÇÉ*cascade08É¶ *cascade08¶®*cascade08®© *cascade08©≠*cascade08≠Å *cascade08ÅÉ*cascade08ÉÖ *cascade0820file:///d:/project/crypto-bot/docker-compose.yml

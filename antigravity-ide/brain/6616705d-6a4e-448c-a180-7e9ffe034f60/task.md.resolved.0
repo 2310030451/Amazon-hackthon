@@ -1,0 +1,30 @@
+# Crypto Trading Bot Implementation
+
+## Project Setup
+- [ ] Create folder structure
+- [ ] Create common utility files (requirements.txt, utils.py)
+- [ ] Create memory layer (schema.py, faiss_index.py)
+
+## Agent Services
+- [ ] News Sentiment Agent (RSS + LLM)
+- [ ] Order Book Agent (Binance public API)
+- [ ] On-Chain Features Agent (optional)
+- [ ] Risk & Sizing Agent
+
+## Core Services
+- [ ] Orchestrator (FastAPI coordination)
+- [ ] Signal Engine (voting logic)
+- [ ] Paper Execution Engine
+- [ ] Order Monitor
+- [ ] Failure Analysis (LLM post-mortem)
+
+## UI & Infrastructure
+- [ ] Web UI (FastAPI + HTML)
+- [ ] Docker Compose configuration
+- [ ] Dockerfiles for each service
+- [ ] Environment configuration
+
+## Testing & Documentation
+- [ ] Create startup scripts
+- [ ] Add README with instructions
+- [ ] Test basic functionality

@@ -1,0 +1,113 @@
+«$<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Local Claude-Bot â€“ Trade Dashboard</title>
+    <style>
+        body {font-family: Arial, Helvetica, sans-serif; margin:2rem; background:#f5f5f5;}
+        h1 {color:#333;}
+        button {padding:10px 20px; font-size:16px; cursor:pointer; background:#007bff; color:white; border:none; border-radius:5px;}
+        button:hover {background:#0056b3;}
+        #msg {margin:1rem 0; padding:1rem; background:#e9ecef; border-radius:5px; font-family:monospace; white-space:pre-wrap;}
+        table {border-collapse: collapse; width:100%; margin-top:1rem; background:white;}
+        th, td {border:1px solid #ddd; padding:8px; text-align:left;}
+        th {background:#f2f2f2; font-weight:bold;}
+        .fail {background:#ffdddd;}
+        .success {background:#ddffdd;}
+        .pending {background:#fff3cd;}
+    </style>
+</head>
+<body>
+    <h1>ðŸš€ Claude-style Crypto Assistant (Paper Trade)</h1>
+    <button id="run">Run One Cycle (BTC)</button>
+    <div id="msg"></div>
+    
+    <h2>Latest Trade Signals</h2>
+    <table id="signals">
+        <thead><tr>
+            <th>ID</th><th>Coin</th><th>Dir</th><th>Leverage</th>
+            <th>Entry Low</th><th>Entry High</th><th>SL</th><th>TP</th><th>Status</th>
+        </tr></thead>
+        <tbody></tbody>
+    </table>
+    
+    <h2>Failed Trades (Post-Mortem)</h2>
+    <table id="fails">
+        <thead><tr>
+            <th>ID</th><th>Exec ID</th><th>Root Cause</th><th>Suggested Fix</th>
+        </tr></thead>
+        <tbody></tbody>
+    </table>
+    
+    <script>
+        async function refresh() {
+            try {
+                // Fetch execution observations
+                const resp = await fetch('/observations?source=execution');
+                const data = await resp.json();
+                const tbody = document.querySelector('#signals tbody');
+                tbody.innerHTML = '';
+                
+                data.forEach(row => {
+                    const st = row.payload.outcome || 'pending';
+                    const cls = st === 'tp' ? 'success' : (st === 'sl' ? 'fail' : 'pending');
+                    tbody.innerHTML += `<tr class="${cls}">
+                        <td>${row.id}</td>
+                        <td>${row.payload.coin}</td>
+                        <td>${row.payload.direction}</td>
+                        <td>${row.payload.leverage}x</td>
+                        <td>${row.payload.entry_range.low}</td>
+                        <td>${row.payload.entry_range.high}</td>
+                        <td>${row.payload.stop_loss}</td>
+                        <td>${row.payload.take_profit}</td>
+                        <td>${st}</td>
+                    </tr>`;
+                });
+                
+                // Fetch failure analysis
+                const respF = await fetch('/observations?source=failure_analysis');
+                const fails = await respF.json();
+                const ftbody = document.querySelector('#fails tbody');
+                ftbody.innerHTML = '';
+                
+                fails.forEach(r => {
+                    const a = r.payload.analysis || {};
+                    ftbody.innerHTML += `<tr class="fail">
+                        <td>${r.id}</td>
+                        <td>${r.payload.execution_id}</td>
+                        <td>${a.root_cause || 'N/A'}</td>
+                        <td>${a.suggested_fix || 'N/A'}</td>
+                    </tr>`;
+                });
+            } catch (e) {
+                console.error('Refresh failed:', e);
+            }
+        }
+        
+        document.getElementById('run').addEventListener('click', async () => {
+            const msgDiv = document.getElementById('msg');
+            msgDiv.textContent = 'Running cycle...';
+            
+            try {
+                const resp = await fetch('/run_cycle', {
+                    method:'POST',
+                    headers:{'Content-Type':'application/json'}, 
+                    body: JSON.stringify({coin:'BTC'})
+                });
+                const msg = await resp.json();
+                msgDiv.textContent = JSON.stringify(msg, null, 2);
+                
+                // Refresh tables after a short delay
+                setTimeout(refresh, 2000);
+            } catch (e) {
+                msgDiv.textContent = 'Error: ' + e.message;
+            }
+        });
+        
+        // Auto-refresh every 10 seconds
+        setInterval(refresh, 10000);
+        window.onload = refresh;
+    </script>
+</body>
+</html>
+«$*cascade082+file:///d:/project/crypto-bot/ui/index.html

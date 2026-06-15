@@ -1,0 +1,24 @@
+- [x] Initialize project directory and template structures
+    - [x] Create workspace folders
+    - [x] Initialize Vite + React + TypeScript + Tailwind CSS frontend
+    - [x] Initialize Python FastAPI backend environment
+- [x] Implement FastAPI Backend
+    - [x] Build database models (SQLite/SQLAlchemy) for persistence
+    - [x] Implement Mock AI Bedrock (LLM, Summarizer, Planner logic, RAG vector match, Wellness agent)
+    - [x] Build backend routers (Auth, Notices, Planner, Chatbot, Placement, Expenses, Wellness, Copilot suggestion engine)
+    - [x] Add CORS middleware and setup startup scripts
+- [x] Implement React Frontend (Tailwind + Lucide Icons + Recharts)
+    - [x] Configure Tailwind CSS and setup global glassmorphic design variables
+    - [x] Design general layouts and sidebar navigation
+    - [x] Build dashboard (Copilot feed and overview stats)
+    - [x] Build notice summarizer panel (File upload and automated calendar adding)
+    - [x] Build academic planner (Timetable, attendance rings, dynamic re-planning trigger)
+    - [x] Build campus AI chatbot (Context-preserving chat interface)
+    - [x] Build placement mentor (ATS resume scorer, daily DSA questions, mock interview, company roadmaps)
+    - [x] Build expense & budget page (Budget limits, expense addition, warning banner)
+    - [x] Build wellness & burnout hub (Mood logger, sleep hours, stress gauge)
+- [x] Verification and Testing
+    - [x] Verify frontend compilation (run build) and startup
+    - [x] Verify backend server startups and test APIs
+    - [x] Walk through user flows manually to check notifications and alerts
+- [x] Document final walkthrough in walkthrough.md

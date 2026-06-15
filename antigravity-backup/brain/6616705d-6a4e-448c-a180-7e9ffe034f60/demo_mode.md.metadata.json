@@ -1,0 +1,5 @@
+{
+  "artifactType": "ARTIFACT_TYPE_OTHER",
+  "summary": "Quick start guide for the demo mode. Explains that demo mode uses mock services without Docker or LLMs. Provides simple 3-step process: install Python, run demo.ps1, open browser. Includes what works in demo mode and how to upgrade to full version later.",
+  "updatedAt": "2026-02-12T06:25:35.080297100Z"
+}

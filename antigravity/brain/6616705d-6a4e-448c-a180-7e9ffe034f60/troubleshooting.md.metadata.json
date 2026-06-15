@@ -1,0 +1,5 @@
+{
+  "artifactType": "ARTIFACT_TYPE_OTHER",
+  "summary": "Quick troubleshooting guide for ERR_CONNECTION_REFUSED error. Explains that Docker Desktop must be started first, provides step-by-step instructions to start Docker, verify it's running, and then build/start the containers.",
+  "updatedAt": "2026-02-12T05:55:17.194204600Z"
+}

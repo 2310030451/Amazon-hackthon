@@ -1,0 +1,29 @@
+»You are a crypto-trading analyst. A trade was placed with the following parameters:
+
+- Coin: {{coin}}
+- Direction: {{direction}}
+- Leverage: {{leverage}}x
+- Entry range: {{entry_low}} â€“ {{entry_high}}
+- Stop-loss: {{stop_loss}}
+- Take-profit: {{take_profit}}
+- Outcome: {{outcome}} ({{reason}})
+
+At the moment of the trade the system had these auxiliary inputs:
+- News sentiment: {{news_sentiment}} (summary: {{news_summary}})
+- Order-book imbalance: {{imbalance}}
+- Recent volatility (ATR): {{atr}}
+
+Give a concise (â‰¤ 150 words) diagnosis that points out the *most likely* cause of the loss and suggest **one concrete change** that could have avoided it (e.g., "widen entry range by 20%", "reduce leverage to 3x", "ignore the news signal", etc.). 
+
+Return JSON:
+{
+  "root_cause": "...",
+  "suggested_fix": "...",
+  "new_params": {
+    "entry_low": 0.0,
+    "entry_high": 0.0,
+    "leverage": 1,
+    "stop_loss": 0.0
+  }
+}
+»*cascade082Efile:///d:/project/crypto-bot/failure_analysis/prompts/postmortem.txt

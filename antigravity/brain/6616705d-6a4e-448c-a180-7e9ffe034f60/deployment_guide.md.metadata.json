@@ -1,0 +1,5 @@
+{
+  "artifactType": "ARTIFACT_TYPE_OTHER",
+  "summary": "Step-by-step deployment guide for the crypto trading bot. Includes prerequisites, Docker setup, building containers, running the system, testing endpoints, and troubleshooting common issues. All code errors have been fixed and the system is ready to deploy.",
+  "updatedAt": "2026-02-12T05:49:56.987663600Z"
+}

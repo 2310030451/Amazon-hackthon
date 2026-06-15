@@ -1,0 +1,42 @@
+ò__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual environments
+venv/
+ENV/
+env/
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Environment
+.env.local
+
+# Memory files
+memory/*.db
+memory/*.idx
+
+# Docker
+*.log
+ò*cascade082(file:///d:/project/crypto-bot/.gitignore

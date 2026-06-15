@@ -1,0 +1,6 @@
+{
+  "artifactType": "ARTIFACT_TYPE_WALKTHROUGH",
+  "summary": "Complete walkthrough of the crypto trading bot implementation. Documents the full architecture with 7 microservices, all code files created, fixes applied, and current deployment status. Explains Docker issues encountered and the demo mode solution created as workaround.",
+  "updatedAt": "2026-02-12T06:27:40.627326800Z",
+  "version": "1"
+}

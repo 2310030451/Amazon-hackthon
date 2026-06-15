@@ -1,0 +1,5 @@
+{
+  "artifactType": "ARTIFACT_TYPE_OTHER",
+  "summary": "Quick reference guide for fixing Docker 500 Internal Server Error. Explains the error means Docker is starting but not ready, provides wait times, restart steps, and alternative solutions including switching to Windows containers or running services directly with Python.",
+  "updatedAt": "2026-02-12T06:19:53.349006200Z"
+}

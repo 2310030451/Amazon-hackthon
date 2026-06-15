@@ -1,0 +1,5 @@
+{
+  "artifactType": "ARTIFACT_TYPE_TASK",
+  "summary": "Comprehensive checklist for building a multi-agent crypto trading bot system with news sentiment analysis, order book monitoring, risk management, paper trading execution, and web UI. Includes all agents, orchestrator, memory layer, and Docker infrastructure.",
+  "updatedAt": "2026-02-11T16:14:40.674901600Z"
+}
